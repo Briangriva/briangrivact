@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brian Griva — Desarrollo Web Express</title>
+  <meta name="description" content="Landing express, optimización de velocidad/SEO, arreglos urgentes y formularios funcionales. Trabajo 100% remoto. Entregas en 24–72 hs." />
+  <meta property="og:title" content="Brian Griva — Desarrollo Web Express" />
+  <meta property="og:description" content="Servicios express para emprendedores: landing pages, optimización, fixes urgentes y más." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    html {scroll-behavior: smooth;}
+    :root{--bg:#0b0f14;--panel:#10161d;--muted:#9fb3c8;--text:#e6eff8;--brand:#0ea5e9;--brand-2:#22c55e;--danger:#ef4444;--card:#121a22;--ring:rgba(14,165,233,.35)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,"Noto Sans",sans-serif;background:linear-gradient(180deg,#0b0f14, #0b1117 40%, #0d131a);color:var(--text);line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1100px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;z-index:30;backdrop-filter:saturate(1.1) blur(8px);background:rgba(11,15,20,.55);border-bottom:1px solid rgba(255,255,255,.05)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.4px}
+    .badge{font-size:12px;color:#c7e9ff;background:rgba(14,165,233,.12);border:1px solid var(--ring);padding:4px 8px;border-radius:999px}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+    nav a{padding:8px 10px;border-radius:10px;font-weight:600;color:#cfe6fb}
+    nav a:hover{background:rgba(255,255,255,.06)}
+    .mobile-toggle{display:none}
+
+    /* Hero */
+    .hero{padding:64px 0 28px;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+    .h-eyebrow{display:inline-flex;gap:8px;align-items:center;font-weight:600;color:#b5d9ff;background:rgba(14,165,233,.08);border:1px solid var(--ring);padding:6px 10px;border-radius:999px}
+    .h-title{font-size:clamp(32px,5.4vw,56px);line-height:1.05;margin:12px 0 8px;font-weight:800}
+    .h-sub{color:var(--muted);font-size:clamp(16px,2.8vw,18px)}
+    .cta{display:flex;gap:12px;margin-top:18px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;font-weight:700;border:1px solid rgba(255,255,255,.08);background:#0f1720}
+    .btn-primary{background:linear-gradient(90deg,var(--brand),#38bdf8);border-color:transparent;color:#031522}
+    .btn-secondary{background:#111a23;color:#d8ecff}
+    .trust{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px;color:#b6c7d8;font-size:14px}
+    .hero-art{position:relative;border:1px solid rgba(255,255,255,.06);background:radial-gradient(1200px 700px at 20% -20%, rgba(56,189,248,.25), rgba(34,197,94,.08) 35%, transparent 60%), var(--card);border-radius:24px;padding:26px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .code-tag{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;background:#0c1218;border:1px solid rgba(255,255,255,.06);padding:10px 12px;border-radius:12px;color:#cfe6fb;font-size:13px}
+
+    /* Sections */
+    section{padding:46px 0}
+    .section-title{font-size:28px;margin:0 0 14px;font-weight:800}
+    .section-sub{color:var(--muted);margin:0 0 20px}
+
+    /* Cards grid */
+    .grid{display:grid;gap:16px}
+    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:18px;padding:18px;transition:transform .15s ease, box-shadow .15s ease;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+    .card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.28)}
+    .card h3{margin:0 0 6px;font-size:18px}
+    .card p{margin:6px 0 0;color:#b4c7d8;font-size:14px}
+    .price{font-weight:800;font-size:20px;margin-top:8px}
+    .chip{display:inline-block;border:1px solid rgba(255,255,255,.1);padding:4px 8px;border-radius:999px;font-size:12px;color:#b7c9da}
+
+    /* Portfolio */
+    .work{overflow:hidden;border-radius:16px;border:1px solid rgba(255,255,255,.08);background:#0c131a}
+    .work img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;filter:saturate(1.05)}
+    .work .w-info{padding:12px 14px}
+
+    /* Pricing */
+    .pricing .card{display:flex;flex-direction:column;justify-content:space-between}
+
+    /* Contact */
+    form{display:grid;gap:12px}
+    .row{display:grid;gap:12px}
+    .row-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+    label{font-weight:600;font-size:14px}
+    input,select,textarea{width:100%;padding:12px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);background:#0c131a;color:var(--text)}
+    textarea{min-height:120px;resize:vertical}
+    .help{font-size:12px;color:#9fb3c8}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.06);padding:26px 0;color:#a9bed1}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+      .mobile-toggle{display:inline-flex;gap:8px;align-items:center;border:1px solid rgba(255,255,255,.1);padding:8px 10px;border-radius:12px}
+      .mobile-menu{display:none;grid-template-columns:1fr;gap:8px;margin-top:10px}
+      .mobile-menu a{padding:10px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:#0f1720}
+    }
+    .success-bar{display:none;background:linear-gradient(90deg,#22c55e,#4ade80);color:#052e16;padding:10px 14px;border-radius:12px;margin:12px 0;font-weight:700}
+    .whatsapp{position:fixed;right:18px;bottom:18px;z-index:40;display:inline-flex;align-items:center;gap:10px;background:#22c55e;color:#052e16;padding:12px 16px;border-radius:999px;font-weight:800;border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="nav">
+        <div class="brand">
+          <span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:linear-gradient(90deg,var(--brand),#38bdf8);"></span>
+          <span>Brian&nbsp;Griva</span>
+          <span class="badge">Dev Web Express</span>
+        </div>
+        <nav aria-label="Principal">
+          <button class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileMenu">Menú ▾</button>
+          <ul id="desktopNav">
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#trabajos">Trabajos</a></li>
+            <li><a href="#precios">Precios</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="mobile-menu container" id="mobileMenu" role="region" aria-label="Menú móvil">
+        <a href="#servicios">Servicios</a>
+        <a href="#trabajos">Trabajos</a>
+        <a href="#precios">Precios</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="h-eyebrow">Entrega en 24–72 hs • 100% remoto</span>
+          <h1 class="h-title">Desarrollo web express para vender <span style="background:linear-gradient(90deg,var(--brand),#22c55e);-webkit-background-clip:text;background-clip:text;color:transparent">más rápido</span>.</h1>
+          <p class="h-sub">Landing pages que convierten, optimización de velocidad/SEO y arreglos urgentes. Me enfoco en resultados medibles y entregas ágiles.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="#contacto">Pedir presupuesto</a>
+            <a class="btn btn-secondary" href="#trabajos">Ver trabajos</a>
+          </div>
+          <div class="trust">
+            <span class="chip">Entrega prioritaria</span>
+            <span class="chip">Pago 50% anticipo</span>
+            <span class="chip">Factura disponible</span>
+          </div>
+        </div>
+        <div class="hero-art">
+          <div class="code-tag">$ npm run build  ▲ listos en 48hs</div>
+          <div style="height:14px"></div>
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>Landing Express</h3>
+              <p>Hasta 3 secciones, responsive, copy y assets optimizados.</p>
+            </div>
+            <div class="card">
+              <h3>Optimización</h3>
+              <p>Core Web Vitals, SEO básico y performance.</p>
+            </div>
+            <div class="card">
+              <h3>Arreglos urgentes</h3>
+              <p>Solución de errores en front/back con prioridad.</p>
+            </div>
+            <div class="card">
+              <h3>Formularios</h3>
+              <p>Netlify Forms / Email: validación y anti‑spam.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <div class="container">
+        <h2 class="section-title">Servicios express</h2>
+        <p class="section-sub">Paquetes claros, precio cerrado y entrega rápida.</p>
+        <div class="grid grid-3">
+          <div class="card">
+            <h3>Landing page profesional</h3>
+            <p>Hasta 3 secciones, responsive, dominio propio y analítica opcional.</p>
+            <div class="price">US$ 80–120</div>
+          </div>
+          <div class="card">
+            <h3>Optimización velocidad + SEO</h3>
+            <p>Mejoro puntaje de velocidad, etiquetas meta y estructura.</p>
+            <div class="price">US$ 50–90</div>
+          </div>
+          <div class="card">
+            <h3>Arreglo urgente de bugs</h3>
+            <p>Diagnóstico y fix en 12–24 hs para que tu web no pare.</p>
+            <div class="price">US$ 30–60</div>
+          </div>
+          <div class="card">
+            <h3>Formulario funcional</h3>
+            <p>Contacto con envío por email/Netlify y protección anti‑spam.</p>
+            <div class="price">US$ 40–70</div>
+          </div>
+          <div class="card">
+            <h3>Mini app web</h3>
+            <p>Calculadora/convertidor/gestor simple con login básico.</p>
+            <div class="price">US$ 100–150</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRABAJOS -->
+    <section id="trabajos">
+      <div class="container">
+        <h2 class="section-title">Trabajos recientes</h2>
+        <p class="section-sub">Algunos ejemplos. Puedo compartir más por privado.</p>
+        <div class="grid grid-3">
+          <a class="work" href="#" target="_blank" rel="noopener">
+            <img src="https://images.unsplash.com/photo-1520975922215-230f6b7dc3ee?q=80&w=1200&auto=format&fit=crop" alt="Landing para emprendimiento" />
+            <div class="w-info">
+              <strong>Landing e‑commerce</strong>
+              <div class="help">Optimización de conversión</div>
+            </div>
+          </a>
+          <a class="work" href="#" target="_blank" rel="noopener">
+            <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Optimización de performance" />
+            <div class="w-info">
+              <strong>Performance + SEO</strong>
+              <div class="help">+20 puntos en Lighthouse</div>
+            </div>
+          </a>
+          <a class="work" href="#" target="_blank" rel="noopener">
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="Arreglos urgentes" />
+            <div class="w-info">
+              <strong>Fixes urgentes</strong>
+              <div class="help">Bug‑fix en 12 hs</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRECIOS -->
+    <section id="precios" class="pricing">
+      <div class="container">
+        <h2 class="section-title">Precios rápidos y claros</h2>
+        <p class="section-sub">Cobro 50% al iniciar y 50% al entregar. Factura disponible.</p>
+        <div class="grid grid-3">
+          <div class="card">
+            <div>
+              <h3>Landing Express</h3>
+              <p>3 secciones, responsive, contacto y despliegue.</p>
+            </div>
+            <div>
+              <div class="price">US$ 80–120</div>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Optimización + SEO</h3>
+              <p>Imágenes, caché, metadatos, estructura semántica.</p>
+            </div>
+            <div>
+              <div class="price">US$ 50–90</div>
+            </div>
+          </div>
+          <div class="card">
+            <div>
+              <h3>Arreglos urgentes</h3>
+              <p>Prioridad 12–24 hs. Informe breve del fix.</p>
+            </div>
+            <div>
+              <div class="price">US$ 30–60</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <div class="container">
+        <h2 class="section-title">Contáctame</h2>
+        <p class="section-sub">Te respondo en el acto. También podés escribir por WhatsApp.</p>
+
+        <div id="successBar" class="success-bar" role="status">¡Gracias! Tu consulta fue enviada.</div>
+
+        <!-- Netlify Forms: no requiere instalación -->
+<form name="contact" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" action="/gracias.html">
+  <!-- Campo oculto para que Netlify identifique el form -->
+  <input type="hidden" name="form-name" value="contact" />
+  
+  <!-- Campo honeypot anti-spam -->
+  <p hidden>
+    <label>No llenar este campo: <input name="bot-field" /></label>
+  </p>
+
+  <div class="row row-2">
+    <div>
+      <label for="name">Nombre</label>
+      <input id="name" name="name" type="text" placeholder="Tu nombre" required />
+    </div>
+    <div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="tu@email.com" required />
+    </div>
+  </div>
+
+  <div class="row row-2">
+    <div>
+      <label for="service">Servicio</label>
+      <select id="service" name="service" required>
+        <option value="">Elegí una opción…</option>
+        <option>Landing Express</option>
+        <option>Optimización + SEO</option>
+        <option>Arreglo urgente</option>
+        <option>Formulario funcional</option>
+        <option>Mini app</option>
+      </select>
+    </div>
+    <div>
+      <label for="urgency">Urgencia</label>
+      <select id="urgency" name="urgency" required>
+        <option value="">¿Para cuándo?</option>
+        <option>24 hs</option>
+        <option>48 hs</option>
+        <option>72 hs</option>
+        <option>1 semana</option>
+      </select>
+    </div>
+  </div>
+
+  <div>
+    <label for="message">Mensaje</label>
+    <textarea id="message" name="message" placeholder="Contame brevemente qué necesitás…" required></textarea>
+    <div class="help">Al enviar aceptás ser contactad@ por email/WhatsApp.</div>
+  </div>
+
+  <div class="cta">
+    <button class="btn btn-primary" type="submit">Enviar consulta</button>
+    <a class="btn btn-secondary" href="https://wa.me/5491176522153?text=Hola%20Brian%2C%20necesito%20una%20web%20express" target="_blank" rel="noopener">
+      Escribir por WhatsApp
+    </a>
+  </div>
+</form>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center">
+      <div>© <span id="year"></span> Brian Griva — Desarrollo Web Express</div>
+      <div class="help">Facherito facherito ⚡</div>
+          <a href="mailto:briangriva@gmail.com" style="color:#4fc3f7; text-decoration:none;">
+      📧 briangriva@gmail.com
+    </a>
+    </div>
+  </footer>
+
+  <a class="whatsapp" href="https://wa.me/5491176522153?text=Hola%20Brian%2C%20necesito%20una%20web%20express" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">WhatsApp</a>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menú móvil
+    const toggle = document.getElementById('mobileToggle');
+    const menu = document.getElementById('mobileMenu');
+    toggle?.addEventListener('click', () => {
+      const open = menu.style.display === 'grid';
+      menu.style.display = open ? 'none' : 'grid';
+      toggle.setAttribute('aria-expanded', String(!open));
+    });
+
+    // Mostrar barra de éxito si Netlify redirige con ?success=true
+    const params = new URLSearchParams(location.search);
+    if (params.get('success') === 'true') {
+      const bar = document.getElementById('successBar');
+      if (bar) bar.style.display = 'block';
+    }
+  </script>
+</body>
+</html>
